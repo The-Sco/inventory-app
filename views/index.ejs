@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main>
+      <h2>Products: <%- length %> items</h2>
+      <section>
+        <div>
+          <% products.forEach(product => { %>
+            <%- include('partials/productCard', { product }) %>
+          <% }) %>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

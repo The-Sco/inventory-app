@@ -43,7 +43,7 @@ const products = [
       "A massive 150cm teddy bear, perfect for warm hugs and cozy room decor.",
     price: 49.99,
     image_url:
-      "https://images.unsplash.com/photo-1559251606-c623743a6d76?q=80&w=400",
+      "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/91ib9c9lKRL._AC_UF894_1000_QL80__fhfgpn",
     category_id: 1,
   },
   {
@@ -52,7 +52,7 @@ const products = [
       "Classic retro-style brown bear made from premium ultra-soft plush fabric.",
     price: 19.99,
     image_url:
-      "https://images.unsplash.com/photo-1582439170934-d1841b63a307?q=80&w=400",
+      "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/il_570xN.7137248634_aelp_azgyui",
     category_id: 1,
   },
 
@@ -61,7 +61,8 @@ const products = [
     description:
       "The legendary plush shark. Soft, friendly, and great for taking photos.",
     price: 24.99,
-    image_url: "https://example.com/images/shark.jpg",
+    image_url:
+      "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/original_kgp6on",
     category_id: 2,
   },
   {
@@ -69,7 +70,8 @@ const products = [
     description:
       "A small reversible octopus plushie to show your mood to your friends.",
     price: 9.99,
-    image_url: "https://example.com/images/octopus.jpg",
+    image_url:
+      "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/images_ez2xdf",
     category_id: 2,
   },
 
@@ -78,7 +80,8 @@ const products = [
     description:
       "A cute little dragon with tiny soft wings. Totally harmless and very lovable.",
     price: 29.99,
-    image_url: "https://example.com/images/dragon.jpg",
+    image_url:
+      "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/images1_rnq5tu",
     category_id: 3,
   },
 ];

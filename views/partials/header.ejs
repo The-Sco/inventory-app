@@ -1,0 +1,27 @@
+<% const links = [
+  { name: "Home", url: "/" },
+  { name: "Products", url: "/products" },
+  { name: "Add Product", url: "/products/new" },
+  { name: "Categories", url: "/categories" },
+  { name: "Add Category", url: "/categories/new" }
+]; %>
+
+<% const placeholder = locals?.category ? `Search within ${category}...` : "Search..."; %>
+
+<header>
+  <h1>My shop ;3</h1>
+  <nav>
+    <search> 
+      <form action="/search" method="GET">
+        <input type="hidden" name="category" value="<%= locals?.category || '' %>" />
+        <input type="text" name="query" placeholder=<%= placeholder %> />
+        <button type="submit">Search</button>
+      </form>
+    </search>
+    <ul>
+      <% links.forEach(link => { %>
+        <li><a href="<%= link.url %>"><%= link.name %></a></li>
+      <% }) %>
+    </ul>
+  </nav>
+</header>
