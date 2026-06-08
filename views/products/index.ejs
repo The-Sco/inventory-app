@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Products</title>
+    <title>Products | My shop ;3</title>
   </head>
   <body>
-    <%- include('partials/header') %>
+    <%- include('../partials/header') %>
     <main>
       <h2>Products: <%- length %> items</h2>
       <section>
         <div>
           <% products.forEach(product => { %>
-            <%- include('partials/productCard', { product }) %>
+            <%- include('../partials/productCard', { product }) %>
           <% }) %>
         </div>
       </section>

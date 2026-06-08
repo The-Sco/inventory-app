@@ -1,5 +1,11 @@
-<a href="/products/single/<%= product.id %>" class="product-card">
-  <img src="<%= product.image_url %>" alt="<%= product.title %>" />
-  <h3><%= product.title %></h3>
-  <p>Price: $<%= product.price %></p>
-</a>
+<div class="product-wrapper">
+  <a href="/products/single/<%= product.id %>" class="product__link">
+    <img
+      src="<%= product.image_url %>"
+      alt="<%= product.title %>"
+      class="product__image"
+    />
+    <h3 class="product__title"><%= product.title %></h3>
+    <p class="product__price">Price: $<%= product.price %></p>
+  </a>
+</div>

@@ -1,41 +1,45 @@
 const db = require("../db/queries");
 const cloudinary = require("../cloudinary");
+const dontenv = require("dotenv");
 
-function showAllProducts(req, res) {
-  db.getAllProducts()
-    .then((products) => {
-      res.render("index", { products, length: products.length });
-    })
-    .catch((err) => {
-      console.error("Error fetching products:", err);
-      res.status(500).send("Internal Server Error");
+async function showAllProducts(req, res) {
+  try {
+    await db.getAllProducts().then((products) => {
+      res.render("products/index", { products, length: products.length });
     });
+  } catch (err) {
+    console.error("Error fetching products:", err);
+    res.status(500).send("Internal Server Error");
+  }
 }
 
-function showSingleProduct(req, res) {
+async function showSingleProduct(req, res) {
   const productId = req.params.id;
-  db.getProductById(productId)
-    .then((product) => {
-      if (product) {
-        res.render("product", { product });
-      } else {
-        res.status(404).send("Product not found");
-      }
-    })
-    .catch((err) => {
-      console.error("Error fetching product:", err);
-      res.status(500).send("Internal Server Error");
-    });
+  try {
+    const product = await db.getProductById(productId);
+    if (product) {
+      const category = await db.getProductCategory(productId);
+      res.render("products/product", { product, category });
+    } else {
+      res.status(404).send("Product not found");
+    }
+  } catch (err) {
+    console.error("Error fetching single product:", err);
+    res.status(500).send("Internal Server Error");
+  }
 }
 
 async function showCreateForm(req, res) {
-  res.render("createProductForm", { categories: await db.getCategories() });
+  res.render("products/createProductForm", {
+    categories: await db.getCategories(),
+  });
 }
 
 async function createProduct(req, res) {
   try {
     const { title, description, price, category_id } = req.body;
     let image_url = null;
+    const formated_category_id = Number(category_id) || null;
 
     // 1. check if there's an uploaded file and try to upload it to Cloudinary
     if (req.file) {
@@ -50,7 +54,7 @@ async function createProduct(req, res) {
         // Cloudinary returns a URL for the uploaded image, we can use it directly or modify it to add transformations
         image_url = uploadResult.secure_url.replace(
           "/upload/",
-          "/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/",
+          `/upload/${process.env.IMAGE_FORMAT}/`,
         );
       } catch (cloudinaryErr) {
         // if upload fails, log the error and continue without setting image_url, so the default placeholder will be used
@@ -64,8 +68,7 @@ async function createProduct(req, res) {
 
     // 2. if no image was uploaded or if the upload failed, use a default placeholder image URL
     if (!image_url) {
-      image_url =
-        "https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/placeholder_t7mblf";
+      image_url = `https://res.cloudinary.com/dbbpyppam/image/upload/${process.env.IMAGE_FORMAT}/dpr_auto/placeholder_t7mblf`;
     }
 
     // 3. create the product in the database with the provided data and the determined image_url
@@ -74,7 +77,7 @@ async function createProduct(req, res) {
       description: description || "No description provided",
       price,
       image_url,
-      category_id,
+      formated_category_id,
     });
 
     res.redirect("/products");
@@ -91,7 +94,7 @@ async function deleteProduct(req, res) {
     await db.deleteProduct(id);
     res.redirect("/products");
   } catch (err) {
-    console.error("Error during deleting:", err);
+    console.error("Error deleting product:", err);
     res.status(500).send("Internal Server Error");
   }
 }
