@@ -1,56 +1,56 @@
 const router = require("express").Router();
 const db = require("../db/queries");
+const AppError = require("../utils/AppError");
 
-async function showAllCategories(req, res) {
+async function showAllCategories(req, res, next) {
   try {
     const categories = await db.getCategories();
     res.render("categories/allCategories", { categories });
   } catch (err) {
-    console.error("Error fetching categories:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function showProductsByCategory(req, res) {
+async function showProductsByCategory(req, res, next) {
   const categoryId = req.params.id;
   try {
     const category = await db.getCategory(categoryId);
-    const products = await db.getProductsByCategory(categoryId);
-    res.render("categories/productsByCategory", { category, products });
+    if (category) {
+      const products = await db.getProductsByCategory(categoryId);
+      res.render("categories/productsByCategory", { category, products });
+    } else {
+      next(new AppError("This category does not exist in our store", 404));
+    }
   } catch (err) {
-    console.error("Error fetching products by category:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-function showCreateForm(req, res) {
+function showCreateForm(req, res, next) {
   try {
     res.render("categories/createCategoryForm");
   } catch (err) {
-    console.error("Error showing create category form:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function createCategory(req, res) {
+async function createCategory(req, res, next) {
   const { name, description } = req.body;
   try {
     await db.createCategory(name, description || "No descrtiption provided");
     res.redirect("/categories");
   } catch (err) {
-    console.error("Critical error creating category in DB:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function deleteCategory(req, res) {
+async function deleteCategory(req, res, next) {
   const { categoryId } = req.body;
   try {
     await db.deleteCategory(categoryId);
     res.redirect("/categories");
   } catch (err) {
-    console.error("Error deliting category:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 

@@ -1,19 +1,19 @@
 const db = require("../db/queries");
 const cloudinary = require("../cloudinary");
 const dontenv = require("dotenv");
+const AppError = require("../utils/AppError");
 
-async function showAllProducts(req, res) {
+async function showAllProducts(req, res, next) {
   try {
     await db.getAllProducts().then((products) => {
       res.render("products/index", { products, length: products.length });
     });
   } catch (err) {
-    console.error("Error fetching products:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function showSingleProduct(req, res) {
+async function showSingleProduct(req, res, next) {
   const productId = req.params.id;
   try {
     const product = await db.getProductById(productId);
@@ -21,21 +21,24 @@ async function showSingleProduct(req, res) {
       const category = await db.getProductCategory(productId);
       res.render("products/product", { product, category });
     } else {
-      res.status(404).send("Product not found");
+      next(new AppError("This plushie does not exist in our store", 404));
     }
   } catch (err) {
-    console.error("Error fetching single product:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function showCreateForm(req, res) {
-  res.render("products/createProductForm", {
-    categories: await db.getCategories(),
-  });
+async function showCreateForm(req, res, next) {
+  try {
+    res.render("products/createProductForm", {
+      categories: await db.getCategories(),
+    });
+  } catch (err) {
+    next(err);
+  }
 }
 
-async function createProduct(req, res) {
+async function createProduct(req, res, next) {
   try {
     const { title, description, price, category_id } = req.body;
     let image_url = null;
@@ -83,19 +86,17 @@ async function createProduct(req, res) {
     res.redirect("/products");
   } catch (err) {
     // if any error occurs during the process, log it and send a 500 response
-    console.error("Critical error creating product in DB:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 
-async function deleteProduct(req, res) {
+async function deleteProduct(req, res, next) {
   try {
     const { id } = req.body;
     await db.deleteProduct(id);
     res.redirect("/products");
   } catch (err) {
-    console.error("Error deleting product:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 

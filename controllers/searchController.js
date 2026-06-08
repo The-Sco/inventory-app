@@ -1,6 +1,6 @@
 const db = require("../db/queries");
 
-async function searchProducts(req, res) {
+async function searchProducts(req, res, next) {
   const { query, category_id } = req.query;
   try {
     if (category_id !== "-1") {
@@ -12,8 +12,7 @@ async function searchProducts(req, res) {
       res.render("products/index", { products, length: products.length });
     }
   } catch (err) {
-    console.error("Error searching products:", err);
-    res.status(500).send("Internal Server Error");
+    next(err);
   }
 }
 

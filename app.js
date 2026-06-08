@@ -3,6 +3,7 @@ const path = require("path");
 const productsRoute = require("./routes/productsRoute");
 const categoriesRoute = require("./routes/categoriesRoute");
 const searchRoute = require("./routes/searchRoute");
+const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
 const port = 3000;
@@ -23,14 +24,17 @@ app.use(express.json());
 app.use("/products", productsRoute);
 app.use("/categories", categoriesRoute);
 app.use("/search", searchRoute);
+app.use(errorHandler);
 
 // "/" - redirect to "/products"
 // "/products" - all products page
-// "/product/:id" - single product page
-// "/product/new" - create new product page
+// "/products/:id" - single product page
+// "/products/new" - create new product page
+// "/products/delete" - delete product
 // "/search?category=&query=term" - search results page
 
 // "/categories" - all categories page
 // "/category/:id" - products by category page
 // "/category/new" - create new category page
+// "/category/delete" - delete category
 // "/search?category=term&query=term" - search within category page
