@@ -1,4 +1,5 @@
 const router = require("express").Router();
+const validateCategoryForm = require("../middlewares/validateCategoryForm");
 const controller = require("../controllers/categoriesController");
 
 // GET /categories - all categories page
@@ -11,7 +12,7 @@ router.get("/single/:id", controller.showProductsByCategory);
 router.get("/new", controller.showCreateForm);
 
 // POST /categories/new - handle new category creation
-router.post("/new", controller.createCategory);
+router.post("/new", validateCategoryForm, controller.createCategory);
 
 // DELETE /categories/delete - delete category
 router.post("/delete", controller.deleteCategory);

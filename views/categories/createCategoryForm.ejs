@@ -1,3 +1,5 @@
+<% const failed = locals.errors ? true : false; %>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -10,15 +12,23 @@
     <main>
       <h2>Create your own category!</h2>
       <form action="/categories/new" method="post">
-        <label for="category__name">Name:</label>
-        <br />
-        <input type="text" name="name" id="category__name" required />
-        <br />
-        <label for="category__descrtiption">Description:</label>
-        <br />
-        <textarea name="description" id="category__description"></textarea>
-        <br />
-        <button type="submit">Create a category</button>
+        <div>
+          <label for="category__name">*Name:</label>
+          <input type="text" name="name" id="category__name" value="<%= locals?.category?.name || '' %>" required />
+          <% if (failed && locals.errors.name) { %>
+            <span class="error-text" style="color: red;"><%= errors.name.msg %></span>
+          <% } %>
+        </div>
+        <div>
+          <label for="category__descrtiption">Description:</label>
+          <textarea name="description" id="category__description"><%= locals?.category?.description || '' %></textarea>
+          <% if (failed && locals.errors.description) { %>
+            <span class="error-text" style="color: red;"><%= errors.description.msg %></span>
+          <% } %>
+        </div>
+        <div>
+          <button type="submit">Create a category</button>
+        </div>
       </form>
     </main>
   </body>

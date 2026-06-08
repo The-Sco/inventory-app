@@ -4,19 +4,19 @@
   { name: "Categories", url: "/categories" },
   { name: "Add Category", url: "/categories/new" }
 ]; 
-  const categoryId = locals.category ? category.id : -1;
+  const placeholder = locals.within ? `Search within ${category.name}` : "Search";
+  const category_id = locals.within ? locals.category.id : -1;
 %>
 
-<% const placeholder = locals.category ? `Search within ${category.name}` : "Search"; %>
 <head>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <header>
   <h1>My shop ;3</h1>
   <nav>
     <search> 
       <form action="/search" method="GET">
-        <input type="hidden" name="category_id" value="<%= categoryId %>" />
+        <input type="hidden" name="category_id" value="<%= category_id %>" />
         <input type="text" name="query" placeholder="Search..."/>
         <button type="submit"><%= placeholder %> </button>
       </form>

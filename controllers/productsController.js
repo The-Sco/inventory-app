@@ -1,11 +1,13 @@
-const db = require("../db/queries");
-const cloudinary = require("../cloudinary");
 const dontenv = require("dotenv");
+const { validationResult } = require("express-validator");
+const categoriesDb = require("../db/queries/categoriesQueries");
+const productsDb = require("../db/queries/productsQueries");
+const cloudinary = require("../utils/cloudinary");
 const AppError = require("../utils/AppError");
 
 async function showAllProducts(req, res, next) {
   try {
-    await db.getAllProducts().then((products) => {
+    await productsDb.getAllProducts().then((products) => {
       res.render("products/index", { products, length: products.length });
     });
   } catch (err) {
@@ -16,10 +18,15 @@ async function showAllProducts(req, res, next) {
 async function showSingleProduct(req, res, next) {
   const productId = req.params.id;
   try {
-    const product = await db.getProductById(productId);
+    const product = await productsDb.getProductById(productId);
     if (product) {
-      const category = await db.getProductCategory(productId);
-      res.render("products/product", { product, category });
+      const category = await productsDb.getProductCategory(productId);
+      const categories = await categoriesDb.getCategories();
+      res.render("products/product", {
+        product,
+        category,
+        categories,
+      });
     } else {
       next(new AppError("This plushie does not exist in our store", 404));
     }
@@ -31,7 +38,7 @@ async function showSingleProduct(req, res, next) {
 async function showCreateForm(req, res, next) {
   try {
     res.render("products/createProductForm", {
-      categories: await db.getCategories(),
+      categories: await categoriesDb.getCategories(),
     });
   } catch (err) {
     next(err);
@@ -40,6 +47,16 @@ async function showCreateForm(req, res, next) {
 
 async function createProduct(req, res, next) {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const categories = await categoriesDb.getCategories();
+      res.render("products/createProductForm", {
+        categories,
+        errors: errors.mapped(),
+        product: req.body,
+      });
+      return;
+    }
     const { title, description, price, category_id } = req.body;
     let image_url = null;
     const formated_category_id = Number(category_id) || null;
@@ -75,7 +92,7 @@ async function createProduct(req, res, next) {
     }
 
     // 3. create the product in the database with the provided data and the determined image_url
-    await db.createProduct({
+    await productsDb.createProduct({
       title,
       description: description || "No description provided",
       price,
@@ -93,8 +110,19 @@ async function createProduct(req, res, next) {
 async function deleteProduct(req, res, next) {
   try {
     const { id } = req.body;
-    await db.deleteProduct(id);
+    await productsDb.deleteProduct(id);
     res.redirect("/products");
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function updateProductCategory(req, res, next) {
+  try {
+    const { category_id, productId } = req.body;
+    await productsDb.updateProductCategory(productId, category_id);
+    res.redirect("/products");
+    return;
   } catch (err) {
     next(err);
   }
@@ -106,4 +134,5 @@ module.exports = {
   showCreateForm,
   createProduct,
   deleteProduct,
+  updateProductCategory,
 };

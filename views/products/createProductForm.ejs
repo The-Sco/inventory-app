@@ -1,3 +1,5 @@
+<% const failed = locals.errors ? true : false; %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,33 +12,47 @@
   <main>
     <h2>Create your own product!</h2>
     <form action="/products/new" method="POST" enctype="multipart/form-data">
-      <label for="title">*Title:</label>
-      <br />
-      <input type="text" id="title" name="title" required />
-      <br />
-      <label for="price">*Price:</label>
-      <br />
-      <input type="number" id="price" name="price" step="0.01" required />
-      <br />
-      <label for="description">Description:</label>
-      <br />
-      <textarea id="description" name="description"></textarea>
-      <br />
-      <label for="image_file">Image file:</label>
-      <br />
-      <input type="file" id="image_file" name="image_file" accept="image/jpeg, image/png, image/webp" />
-      <br />
-      <label for="category">Category:</label>
-      <br />
-      <select id="category" name="category_id">
-        <option value="null">--Select a category--</option>
-        <% categories.forEach(category => { %>
-          <option value="<%= category.id %>"><%= category.name %></option>
-        <% }) %>
-      </select>
-      <br />
-      
-      <button type="submit">Create Product</button>
+      <div>
+        <label for="title">*Title:</label>
+        <input type="text" id="title" name="title" placeholder="plushie" value="<%= locals?.product?.title || '' %>"  required />
+        <% if (failed && locals.errors.title) { %>
+          <span class="error-text" style="color: red;"><%= errors.title.msg %></span>
+        <% } %>
+      </div>
+      <div>
+        <label for="price">*Price:</label>
+        <input type="text" id="price" name="price" placeholder="5.99" value="<%= locals?.product?.price || '' %>" required />
+        <% if (failed && locals.errors.price) { %>
+          <span class="error-text" style="color: red;"><%= errors.price.msg %></span>
+        <% } %>
+      </div>
+      <div>
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" placeholder="Very soft and cute!"><%= locals?.product?.description || '' %></textarea>
+        <% if (failed && locals.errors.description) { %>
+          <span class="error-text" style="color: red;"><%= errors.description.msg %></span>
+        <% } %>
+      </div>
+      </div>
+      <div>
+        <label for="image_file">Image file:</label>
+        <input type="file" id="image_file" name="image_file" accept="image/jpeg, image/png, image/webp" />
+      </div>
+      <div>
+        <label for="category">Category:</label>
+        <select id="category" name="category_id">
+          <option value="null">No category</option>
+          <% categories.forEach(category => { %>
+            <option 
+              value="<%= category.id %>"
+              <%= (category.id == locals?.product?.category_id) ? 'selected' : '' %>
+            ><%= category.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <button type="submit">Create Product</button>
+      </div>
   </main>
 </body>
 </html>
