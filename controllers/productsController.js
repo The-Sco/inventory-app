@@ -114,7 +114,7 @@ async function deleteProduct(req, res, next) {
     const product = await productsDb.getProductById(id);
     if (product && product.image_url) {
       const publicId = getPublicIdFromUrl(product.image_url);
-      if (publicId && publicId !== "placeholder_t7mblf") {
+      if (publicId && publicId !== null) {
         await cloudinary.uploader.destroy(publicId);
         console.log(`[Cloudinary]: Image ${publicId} successfully deleted.`);
       }
