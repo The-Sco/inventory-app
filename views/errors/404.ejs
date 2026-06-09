@@ -3,21 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 Error! | My shop ;3</title>
+    <title><%= title %> | My shop ;&lt;</title>
+    <link rel="stylesheet" href="/universal/error.css" />
   </head>
   <body>
     <%- include("../partials/header") %>
-    <main>
-      <h2><%= title %></h2>
-      <p><%= message %></p>
-      <a
-        href="/#"
-        onclick="
-          history.back();
-          return false;
-        "
-        >Back</a
-      >
+
+    <main class="error-page-container">
+      <div class="error-card">
+        <div class="error-card__status-icon">;°o°</div>
+
+        <header class="error-card__header">
+          <h2 class="error-card__title"><%= title %></h2>
+        </header>
+
+        <div class="error-card__content">
+          <p class="error-card__message"><%= message %></p>
+        </div>
+
+        <div class="error-card__actions">
+          <a
+            href="#"
+            onclick="
+              history.back();
+              return false;
+            "
+            class="btn btn--secondary"
+          >
+            ← Go Back
+          </a>
+          <a href="/products" class="btn btn--primary-link"> Go to Homepage </a>
+        </div>
+      </div>
     </main>
   </body>
 </html>

@@ -1,11 +1,20 @@
-<div class="product-wrapper">
-  <a href="/products/single/<%= product.id %>" class="product__link">
-    <img
-      src="<%= product.image_url %>"
-      alt="<%= product.title %>"
-      class="product__image"
-    />
-    <h3 class="product__title"><%= product.title %></h3>
-    <p class="product__price">Price: $<%= product.price %></p>
+<article class="product-card">
+  <a href="/products/single/<%= product.id %>" class="product-card__link">
+    <div class="product-card__image-container">
+      <img
+        src="<%= product.image_url %>"
+        alt="<%= product.title %>"
+        class="product-card__image"
+        onerror="
+          this.onerror = null;
+          this.src =
+            'https://res.cloudinary.com/dbbpyppam/image/upload/w_400,h_400,c_fill,g_auto/f_auto/q_auto/dpr_auto/placeholder_t7mblf';
+        "
+      />
+    </div>
+    <div class="product-card__info">
+      <h3 class="product-card__title"><%= product.title %></h3>
+      <p class="product-card__price">$<%= product.price %></p>
+    </div>
   </a>
-</div>
+</article>

@@ -4,26 +4,30 @@
   { name: "Categories", url: "/categories" },
   { name: "Add Category", url: "/categories/new" }
 ]; 
-  const placeholder = locals.within ? `Search within ${category.name}` : "Search";
+  const placeholder = locals.within ? `Search within ${category.name}...` : "Search...";
   const category_id = locals.within ? locals.category.id : -1;
 %>
 
 <head>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/reset.css">
+  <link rel="stylesheet" href="/global.css">
+  <link rel="stylesheet" href="/header.css">
 </head>
-<header>
-  <h1>My shop ;3</h1>
-  <nav>
-    <search> 
-      <form action="/search" method="GET">
+<header class="header">
+  <a href="/products">
+    <h1 class="header__logo">My shop ;3</h1>
+  </a>
+  <nav class="header__nav">
+    <search class="header__search"> 
+      <form action="/search" method="GET" class="header__search-form">
         <input type="hidden" name="category_id" value="<%= category_id %>" />
-        <input type="text" name="query" placeholder="Search..."/>
-        <button type="submit"><%= placeholder %> </button>
+        <input type="text" name="query" placeholder="<%= placeholder %>" />
+        <button type="submit">Search</button>
       </form>
     </search>
-    <ul>
+    <ul class="header__links-list">
       <% links.forEach(link => { %>
-        <li><a href="<%= link.url %>"><%= link.name %></a></li>
+        <li class="header__link"><a href="<%= link.url %>"><%= link.name %></a></li>
       <% }) %>
     </ul>
   </nav>

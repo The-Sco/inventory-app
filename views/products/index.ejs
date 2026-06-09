@@ -1,20 +1,33 @@
+<% const hasProducts = products.length > 0 %>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Products | My shop ;3</title>
+    <link rel="stylesheet" href="/universal/productsGrid.css" />
+    <link rel="stylesheet" href="/universal/productCard.css">
   </head>
   <body>
     <%- include('../partials/header') %>
-    <main>
-      <h2>Products: <%- length %> items</h2>
-      <section>
-        <div>
+    
+    <main class="catalog-container">
+      <header class="catalog-header">
+        <h2 class="catalog-header__title">Products</h2>
+        <span class="catalog-header__count"><%= length %> items</span>
+      </header>
+      
+      <section class="<%= hasProducts ? 'products-grid' : 'products-empty' %>">
+        <% if (hasProducts) { %>
           <% products.forEach(product => { %>
-            <%- include('../partials/productCard', { product }) %>
+            <%- include('../partials/productCard', { product }); %>
           <% }) %>
-        </div>
+        <% } else { %>
+          <div class="products-empty__message-wrapper">
+            <h3 class="products-empty__message">No items found :(</h3>
+          </div>
+        <% } %>
       </section>
     </main>
   </body>

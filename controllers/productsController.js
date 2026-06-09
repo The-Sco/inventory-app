@@ -120,7 +120,8 @@ async function deleteProduct(req, res, next) {
 async function updateProductCategory(req, res, next) {
   try {
     const { category_id, productId } = req.body;
-    await productsDb.updateProductCategory(productId, category_id);
+    const formatedId = Number(category_id) || null;
+    await productsDb.updateProductCategory(productId, formatedId);
     res.redirect("/products");
     return;
   } catch (err) {

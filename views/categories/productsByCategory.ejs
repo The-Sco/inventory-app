@@ -1,32 +1,50 @@
+<% const hasProducts = products.length > 0; %>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= category.name %> | My shop ;3</title>
+    <link rel="stylesheet" href="/universal/productsGrid.css" />
+    <link rel="stylesheet" href="/universal/productCard.css">
+    <link rel="stylesheet" href="/categories/productsByCategory.css">
   </head>
   <body>
-    <%- include("../partials/header", { category }) %>
-    <main>
-      <section>
-        <div>
-          <h2>
-            Category: <%= category.name %>, <%= products.length %> results
-          </h2>
-          <form action="/categories/delete" method="post">
-            <input type="hidden" name="categoryId" value="<%= category.id %>">
-            <button 
-              type="submit"
-              onclick="return confirm('Are you sure you want to delete \'<%= category.name %>\' category?');"
-            >Delete category</button>
-          </form>
+    <%- include("../partials/header", { within: true, category }) %>
+    
+    <main class="catalog-container">
+      
+      <header class="catalog-header catalog-header--manage">
+        <div class="catalog-header__info">
+          <h2 class="catalog-header__title">Category: <%= category.name %></h2>
+          <span class="catalog-header__count"><%= products.length %> results</span>
         </div>
-        <div>
+        
+        <form action="/categories/delete" method="POST" class="catalog-header__actions">
+          <input type="hidden" name="categoryId" value="<%= category.id %>">
+          <button 
+            type="submit"
+            class="btn btn--danger btn--small"
+            onclick="return confirm('Are you sure you want to delete \'<%= category.name %>\' category? This will not delete the products.');"
+          >
+            Delete Category
+          </button>
+        </form>
+      </header>
+      
+      <section class="<%= hasProducts ? 'products-grid' : 'products-empty' %>">
+        <% if (hasProducts) { %>
           <% products.forEach(product => { %>
             <%- include("../partials/productCard", { product } ) %>
           <% }) %>
-        </div>
+        <% } else { %>
+          <div class="products-empty__message-wrapper">
+            <h3 class="products-empty__message">No items found in this category :(</h3>
+          </div>
+        <% } %>
       </section>
+
     </main>
   </body>
 </html>

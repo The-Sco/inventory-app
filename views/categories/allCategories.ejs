@@ -4,13 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Categories | My shop ;3</title>
+    <link rel="stylesheet" href="/universal/category.css" />
+    <link rel="stylesheet" href="/universal/productsGrid.css">
   </head>
   <body>
     <%- include('../partials/header') %>
-    <main>
-      <% categories.forEach(category => { %>
-        <%- include('../partials/category', { category }) %>
-      <% }) %>
+    
+    <main class="catalog-container">
+      <header class="catalog-header">
+        <h2 class="catalog-header__title">Categories</h2>
+        <span class="catalog-header__count"><%= categories.length %> collections</span>
+      </header>
+      
+      <section class="products-grid">
+        <% categories.forEach(category => { %>
+          <%- include('../partials/category', { category }) %>
+        <% }) %>
+      </section>
     </main>
   </body>
 </html>

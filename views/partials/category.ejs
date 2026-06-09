@@ -1,6 +1,14 @@
-<div class="category-wrapper">
-  <a href="/categories/single/<%= category.id %>" class="category__link">
-    <h3 class="category__name"><%= category.name %></h3>
-    <p class="category__desctiption"><%= category.description %></p>
+<article class="category-card">
+  <a href="/categories/single/<%= category.id %>" class="category-card__link">
+    <div class="category-card__content">
+      <h3 class="category-card__name"><%= category.name %></h3>
+      <p class="category-card__description">
+        <%= category.description || 'No description provided for this category.'
+        %>
+      </p>
+    </div>
+    <div class="category-card__footer">
+      <span class="category-card__action">Browse Collection →</span>
+    </div>
   </a>
-</div>
+</article>
