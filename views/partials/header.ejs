@@ -13,6 +13,34 @@
   <link rel="stylesheet" href="/global.css">
   <link rel="stylesheet" href="/header.css">
 </head>
+<script>
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+  const currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSpan = themeToggleBtn.querySelector('.btn-theme__icon');
+
+    const updateIcon = (theme) => {
+      iconSpan.textContent = theme === 'dark' ? '🌙' : '☀️';
+    };
+
+    updateIcon(currentTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const activeTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateIcon(newTheme);
+    });
+  });
+</script>
 <header class="header">
   <a href="/products">
     <h1 class="header__logo">My shop ;3</h1>
@@ -28,7 +56,10 @@
     <ul class="header__links-list">
       <% links.forEach(link => { %>
         <li class="header__link"><a href="<%= link.url %>"><%= link.name %></a></li>
-      <% }) %>
-    </ul>
+        <% }) %>
+      </ul>
+      <button type="button" id="theme-toggle" class="btn-theme" aria-label="Toggle theme">
+        <span class="btn-theme__icon">☀️</span>
+      </button>
   </nav>
 </header>

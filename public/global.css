@@ -29,6 +29,20 @@
   --transition-fast: 0.2s ease;
 }
 
+[data-theme="dark"] {
+  --color-bg-main: #1d2021;
+  --color-bg-card: #282828;
+  --color-input-bg: #32302f;
+
+  --color-text-main: #fbf1c7;
+  --color-text-muted: #a89984;
+
+  --color-border: #3c3836;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
 html {
   min-height: 100vh;
 }
