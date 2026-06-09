@@ -27,7 +27,6 @@
 .product-card__image-container {
   width: 100%;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
   background-color: var(--color-bg-main);
 }
 
@@ -36,6 +35,7 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
+  border: 2px solid var(--color-border);
 }
 
 .product-card:hover .product-card__image,

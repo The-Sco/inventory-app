@@ -1,5 +1,6 @@
 const dontenv = require("dotenv");
 const { validationResult } = require("express-validator");
+const getPublicIdFromUrl = require("../utils/getPublicIdFromUrl");
 const categoriesDb = require("../db/queries/categoriesQueries");
 const productsDb = require("../db/queries/productsQueries");
 const cloudinary = require("../utils/cloudinary");
@@ -110,6 +111,14 @@ async function createProduct(req, res, next) {
 async function deleteProduct(req, res, next) {
   try {
     const { id } = req.body;
+    const product = await productsDb.getProductById(id);
+    if (product && product.image_url) {
+      const publicId = getPublicIdFromUrl(product.image_url);
+      if (publicId && publicId !== "placeholder_t7mblf") {
+        await cloudinary.uploader.destroy(publicId);
+        console.log(`[Cloudinary]: Image ${publicId} successfully deleted.`);
+      }
+    }
     await productsDb.deleteProduct(id);
     res.redirect("/products");
   } catch (err) {
